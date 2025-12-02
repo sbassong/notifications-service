@@ -25,6 +25,7 @@ const subscribe = async (req, res) => {
 const triggerEvent = async (req, res) => {
   const { userId, event, data } = req.body;
 
+  console.log({body:req.body})
   // event validation
   const templateFn = templates[event];
   if (!templateFn) {
@@ -33,7 +34,7 @@ const triggerEvent = async (req, res) => {
 
   // generate content
   const { title, body } = templateFn(data || {});
-
+  console.log({title, body})
   try {
     const subs = await Subscription.find({ userId });
 

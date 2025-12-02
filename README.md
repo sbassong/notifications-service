@@ -34,7 +34,7 @@ const subscriptionData = {
   // for web, pushToken would be the JSON subscription object
 };
 
-const serviceUrl = "http://localhost:3002/subscribe";
+const serviceUrl = "http://localhost:3001/notifications/subscribe";
 
 try {
   const response = await fetch(serviceUrl, {
@@ -100,14 +100,14 @@ You must send event details to the `/trigger-event` endpoint using the `POST` me
 
 ```javascript
 const eventData = {
-  userId: "64f123456789...",
+  userId: "64f123456789...", // same id as subscriber
   event: "WELCOME_MESSAGE",
   data: {
-    name: "Abi" // placeholder data to inject into the template
+    name: "Najma" // placeholder data to inject into the template
   }
 };
 
-const serviceUrl = "http://localhost:3002/trigger-event";
+const serviceUrl = "http://localhost:3001/notifications/trigger-event";
 
 try {
   const response = await fetch(serviceUrl, {
@@ -164,7 +164,7 @@ If the `event` code provided does not exist in the service's template configurat
     Create a `.env` file in the root. You must generate VAPID keys for Web Push support (use `npx web-push generate-vapid-keys`).
 
     ```.env
-    PORT=3002
+    PORT=3001
     MONGO_URI=mongodb://localhost:27017/karta_notifications
     
     # Web Push Configuration
@@ -181,4 +181,4 @@ If the `event` code provided does not exist in the service's template configurat
     ```bash
     npm start
     ```
-    The service will be running on `http://localhost:3002`.
+    The service will be running on `http://localhost:3001`.

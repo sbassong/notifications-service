@@ -1,15 +1,15 @@
 const admin = require("firebase-admin");
 const webpush = require("web-push");
-const serviceAccount = require("../config/firebase-service-account.json");
 
-// initialize Firebase (Mobile)
+// initialize Firebase (mobile)
+const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_KEY);
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
 });
 
-// init Web Push
+// init web push
 webpush.setVapidDetails(
-  "mailto:your-email@example.com",
+  `mailto:${process.env.EMAIL_ACCOUNT}`,
   process.env.VAPID_PUBLIC_KEY,
   process.env.VAPID_PRIVATE_KEY
 );
