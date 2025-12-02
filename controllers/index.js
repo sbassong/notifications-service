@@ -34,7 +34,7 @@ const triggerEvent = async (req, res) => {
 
   // generate content
   const { title, body } = templateFn(data || {});
-  console.log({title, body})
+
   try {
     const subs = await Subscription.find({ userId });
 
@@ -65,7 +65,6 @@ const triggerEvent = async (req, res) => {
       .status(200)
       .json({ message: `Notification processed for ${subs.length} devices.` });
   } catch (err) {
-    console.error(err);
     res.status(500).json({ error: "Dispatch failed" });
   }
 };
