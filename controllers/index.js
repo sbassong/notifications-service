@@ -63,7 +63,7 @@ const triggerEvent = async (req, res) => {
     await Promise.all(promises);
     res
       .status(200)
-      .json({ message: `Notification processed for ${subs.length} devices.` });
+      .json({ message: `Notification for ${data.name} sent to ${subs.length} devices.` });
   } catch (err) {
     res.status(500).json({ error: "Dispatch failed" });
   }
